@@ -1,0 +1,23 @@
+@font-face {
+font-family: 'Genova';
+src: url('../../fonts/Genova.otf');
+}
+
+.video-container{
+  display: flex;           /* Ativa o Flexbox */
+  justify-content: center; /* Centraliza horizontalmente */
+  align-items: center;     /* Centraliza verticalmente */
+  /* Exemplo: Para que a div fique no centro da tela inteira */
+  height: 40vh;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.video-title{
+  font-family: 'Genova';
+  font-size: 13px;
+  font-weight: bold;
+}

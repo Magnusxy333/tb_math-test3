@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudos de Matemática - Função Afim</title>
+    <script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+    <link rel="icon" href="img/iconMath.png" />
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.3/p5.js"></script>
+</head>
+<body>
+
+    <header>
+      <div class=" header-content">
+        <h1>ELOBOS - FUNÇÃO AFIM </h1>
+        <img id = "logoelobos" src="img/logoelobos.png" alt="Logo ELOBOS">
+      </div>
+    </header>
+
+    <nav>
+      <ul>
+        <li><a href="#" class="active">Início</a></li>
+        <li><a href="exer.html"> Exercícios </a></li>
+        <li><a href="grafico.html">Gráfico</a></li>
+        <li><a href="video.html">Vídeo</a></li>
+        <li><a href="equipe.html">Equipe</a></li>
+      </ul>
+    </nav>
+
+
+    <main>
+      <section>
+
+      <section id="resumo-teoria">
+        <h2>Resumo Teórico da Função Afim</h2>
+        
+        <p>
+            A função afim é fundamental na matemática e pode ser escrita como $f(x) = ax + b$, onde:
+        </p>
+
+        <ul>
+          <li>
+            <strong>Coeficiente Angular (a):</strong> Define a inclinação da reta (taxa de variação).
+            <ul>
+              <li>Se a > 0, a função é **crescente**.</li>
+              <li>Se a < 0, a função é **decrescente**.</li>
+              <li>Se a = 0, a função é **constante** (f(x) = b).</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Coeficiente Linear (b):</strong> Indica o ponto onde a reta cruza o eixo vertical (eixo Y), ou seja, é o valor de $f(0)$.
+          </li>
+        </ul>
+
+        <p style="font-style: italic;">
+            O gráfico da função afim é sempre uma linha reta.
+        </p>
+      </section>
+
+      <div class="align-graphic">
+        <div id="controls">
+            <h2>Controles</h2>
+            
+            <div class="control-group">
+              <label for="aSlider">Coeficiente Angular (a):</label>
+              <input type="range" id="aSlider" min="-2" max="2" step="0.01" value="1">
+              <span id="aValueOutput" class="value-output">1.00</span>
+            </div>
+            
+            <div class="control-group">
+              <label for="bSlider">Coeficiente Linear (b):</label>
+              <input type="range" id="bSlider" min="-5" max="5" step="0.1" value="0">
+              <span id="bValueOutput" class="value-output">0.00</span>
+            </div>
+        </div>
+
+        <div style="margin-left: 30px;" id="canvas-container"></div>
+      </div>
+
+      
+      </section>
+    </main>
+
+     
+  
+
+    <footer>
+        <p>&copy; 2025 ELOBOS. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        }
+      };
+    </script>
+
+    <script src="js/index.js"></script>
+</body>
+</html>

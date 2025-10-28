@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise de Rendimento - Empresas Editável</title>
+    <script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+    <link rel="icon" href="img/iconMath.png" />
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #FFF2EF;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+
+            margin-top: 30px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .chart-container {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #e9ecef;
+        }
+
+        .companies-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .company-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .company-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .company-card.empresa-a {
+            border-left-color: #e74c3c;
+        }
+
+        .company-card.empresa-b {
+            border-left-color: #2ecc71;
+        }
+
+        .company-card.empresa-c {
+            border-left-color: #3498db;
+        }
+
+        .company-card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .company-card p {
+            color: #7f8c8d;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .function {
+            background: #ecf0f1;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 10px 0;
+            color: #2c3e50;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .control-group label {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .control-group input {
+            padding: 8px 12px;
+            border: 2px solid #bdc3c7;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .control-group input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .update-btn {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+        }
+
+        .edit-btn {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+
+        .save-btn {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+        }
+
+        .cancel-btn {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .edit-form {
+            display: none;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 2px dashed #bdc3c7;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 2px solid #bdc3c7;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .companies-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        }
+      };
+    </script>
+    
+</head>
+<body>
+
+    <header>
+      <div class=" header-content">
+        <h1>ELOBOS - FUNÇÃO AFIM </h1>
+        <img id = "logoelobos" src="img/logoelobos.png" alt="Logo ELOBOS">
+      </div>
+    </header>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="exer.html"> Exercícios </a></li>
+        <li><a href="grafico.html" class="active">Gráfico</a></li>
+        <li><a href="video.html">Vídeo</a></li>
+        <li><a href="equipe.html">Equipe</a></li>
+      </ul>
+    </nav>
+    <div class="container">
+        <div class="header">
+          <h1>📊 Análise de Rendimento Empresarial</h1>
+          <p>Comparativo do crescimento através de funções afins - Edição Ativada</p>
+        </div>
+
+        <div class="content">
+            <div class="controls">
+                <div class="control-group">
+                  <label for="periodo">Período (meses):</label>
+                  <input type="number" id="periodo" value="12" min="1" max="60">
+                </div>
+                <button class="btn update-btn" onclick="updateChart()">Atualizar Gráfico</button>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="rendimentoChart"></canvas>
+            </div>
+
+            <div class="companies-info">
+                <!-- Empresa A -->
+                <div class="company-card empresa-a">
+                    <button class="btn edit-btn" onclick="toggleEdit('empresaA')">✏️ Editar</button>
+                    <h3 id="empresaA-nome">🏢 Empresa A - Tech Solutions</h3>
+                    <div class="function" id="empresaA-funcao">f(x) = 5000 + 800x</div>
+                    <p><strong>Rendimento Inicial:</strong> R$ <span id="empresaA-inicial">5.000,00</span></p>
+                    <p><strong>Crescimento Mensal:</strong> R$ <span id="empresaA-crescimento">800,00</span></p>
+                    <p><strong>Característica:</strong> <span id="empresaA-descricao">Crescimento constante e previsível</span></p>
+                    
+                    <div class="edit-form" id="empresaA-form">
+                        <div class="form-group">
+                            <label>Nome da Empresa:</label>
+                            <input type="text" id="empresaA-input-nome" value="Empresa A - Tech Solutions">
+                        </div>
+                        <div class="form-group">
+                            <label>Rendimento Inicial (R$):</label>
+                            <input type="number" id="empresaA-input-inicial" value="5000" step="100">
+                        </div>
+                        <div class="form-group">
+                            <label>Crescimento Mensal (R$):</label>
+                            <input type="number" id="empresaA-input-crescimento" value="800" step="50">
+                        </div>
+                        <div class="form-group">
+                            <label>Descrição:</label>
+                            <input type="text" id="empresaA-input-descricao" value="Crescimento constante e previsível">
+                        </div>
+                        <div class="form-buttons">
+                            <button class="btn save-btn" onclick="saveEmpresa('A')">💾 Salvar</button>
+                            <button class="btn cancel-btn" onclick="toggleEdit('empresaA')">❌ Cancelar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empresa B -->
+                <div class="company-card empresa-b">
+                    <button class="btn edit-btn" onclick="toggleEdit('empresaB')">✏️ Editar</button>
+                    <h3 id="empresaB-nome">🏭 Empresa B - Indústria Progresso</h3>
+                    <div class="function" id="empresaB-funcao">f(x) = 3000 + 1200x</div>
+                    <p><strong>Rendimento Inicial:</strong> R$ <span id="empresaB-inicial">3.000,00</span></p>
+                    <p><strong>Crescimento Mensal:</strong> R$ <span id="empresaB-crescimento">1.200,00</span></p>
+                    <p><strong>Característica:</strong> <span id="empresaB-descricao">Alto crescimento após investimentos</span></p>
+                    
+                    <div class="edit-form" id="empresaB-form">
+                        <div class="form-group">
+                            <label>Nome da Empresa:</label>
+                            <input type="text" id="empresaB-input-nome" value="Empresa B - Indústria Progresso">
+                        </div>
+                        <div class="form-group">
+                            <label>Rendimento Inicial (R$):</label>
+                            <input type="number" id="empresaB-input-inicial" value="3000" step="100">
+                        </div>
+                        <div class="form-group">
+                            <label>Crescimento Mensal (R$):</label>
+                            <input type="number" id="empresaB-input-crescimento" value="1200" step="50">
+                        </div>
+                        <div class="form-group">
+                            <label>Descrição:</label>
+                            <input type="text" id="empresaB-input-descricao" value="Alto crescimento após investimentos">
+                        </div>
+                        <div class="form-buttons">
+                            <button class="btn save-btn" onclick="saveEmpresa('B')">💾 Salvar</button>
+                            <button class="btn cancel-btn" onclick="toggleEdit('empresaB')">❌ Cancelar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empresa C -->
+                <div class="company-card empresa-c">
+                    <button class="btn edit-btn" onclick="toggleEdit('empresaC')">✏️ Editar</button>
+                    <h3 id="empresaC-nome">🛍️ Empresa C - Comércio Express</h3>
+                    <div class="function" id="empresaC-funcao">f(x) = 4000 + 600x</div>
+                    <p><strong>Rendimento Inicial:</strong> R$ <span id="empresaC-inicial">4.000,00</span></p>
+                    <p><strong>Crescimento Mensal:</strong> R$ <span id="empresaC-crescimento">600,00</span></p>
+                    <p><strong>Característica:</strong> <span id="empresaC-descricao">Crescimento moderado e estável</span></p>
+                    
+                    <div class="edit-form" id="empresaC-form">
+                        <div class="form-group">
+                            <label>Nome da Empresa:</label>
+                            <input type="text" id="empresaC-input-nome" value="Empresa C - Comércio Express">
+                        </div>
+                        <div class="form-group">
+                            <label>Rendimento Inicial (R$):</label>
+                            <input type="number" id="empresaC-input-inicial" value="4000" step="100">
+                        </div>
+                        <div class="form-group">
+                            <label>Crescimento Mensal (R$):</label>
+                            <input type="number" id="empresaC-input-crescimento" value="600" step="50">
+                        </div>
+                        <div class="form-group">
+                            <label>Descrição:</label>
+                            <input type="text" id="empresaC-input-descricao" value="Crescimento moderado e estável">
+                        </div>
+                        <div class="form-buttons">
+                            <button class="btn save-btn" onclick="saveEmpresa('C')">💾 Salvar</button>
+                            <button class="btn cancel-btn" onclick="toggleEdit('empresaC')">❌ Cancelar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 ELOBOS. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="js/grafico.js"></script>
+
+    
+</body>
+</html>

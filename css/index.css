@@ -1,0 +1,39 @@
+/* Estilo para a Seção de Resumo e Exercícios */
+#resumo-teoria, #exercicios-desafios {
+    width: 90%;
+    max-width: 600px;
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+#resumo-teoria h2, #exercicios-desafios h2 {
+    color: #007bff;
+    border-bottom: 2px solid #aaddff;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+#resumo-teoria ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+#resumo-teoria ul li {
+    margin-bottom: 10px;
+}
+
+#resumo-teoria ul li strong {
+    color: #d9534f; /* Cor de destaque */
+}
+
+.desafio-item {
+    margin: 10px 0;
+    padding: 10px;
+    border-left: 5px solid #28a745;
+    background-color: #f6fff6;
+    text-align: left;
+}
